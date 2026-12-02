@@ -22,7 +22,7 @@
             <Buddha ref="buddha" @bringToFront="bringToFront($event)" @click="onBuddhaClick($event)" />
             <!-- <DVD ref="dvd" @bringToFront="bringToFront($event)" @click="onDVDClick($event)" @overlap="onCandleOverlap($event)" /> -->
             <AirpodPro ref="airpodPro" @bringToFront="bringToFront($event)" @click="onAirPodProClick($event)" @overlap="onCandleOverlap($event)" />
-            <!-- <Gold @bringToFront="bringToFront($event)"/> -->
+            <Gold ref="gold" @bringToFront="bringToFront($event)" @click="onGoldClick($event)"/>
             <WateringCan @overlap="putOutFire($event)" ref="wateringCan"/>   
         </div>
     </div>
@@ -87,6 +87,13 @@ export default {
       if (this.checkToggle(e) === false ) {
         this.$refs.airpodPro.toggleAlbumsPerDay();
         this.$nextTick(() => this.bringToFront(this.$refs.airpodPro.$refs.albums?.$el));
+      }
+    },
+    onGoldClick(e) {
+      if(e.currentTarget.id === "Ash") { return }
+      if (this.checkToggle(e) === false ) {
+        this.$refs.gold.toggleAlchemy();
+        this.$nextTick(() => this.bringToFront(this.$refs.gold.$refs.alchemy?.$el));
       }
     },
     checkToggle(e) { //this determines if it is a drag click or a toggle click

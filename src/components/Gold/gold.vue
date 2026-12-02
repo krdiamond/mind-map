@@ -1,19 +1,8 @@
 <template>
 
-    <Alchemy
-        v-if="showAlchemy"
-        ref="alchemy"
-        @close="toggleAlchemy"
-        @pointerdown="$emit('bringToFront', $refs.alchemy.$el)"
-        @click.stop
-        v-draggable.desktop
-    />
-
-
-    <div id="Gold" class="gold icon"
+    <div id="Gold" alt="Gold" class="gold icon"
         ref="gold"
-        @pointerdown="$emit('bringToFront', $refs.gold)" 
-        @click="toggleAlchemy"
+        @pointerdown="$emit('bringToFront', this.$el)" 
         v-draggable="{
         // desktop defaults (>=1025px)
         coordsBase: '.cabinet-container',
@@ -41,8 +30,19 @@
         resetOnResize: true,
         // debugBoxes: true
         }"
-        alt="Gold">
-        <img :src="Gold" alt="Gold" />
+        >
+
+
+        <img :src="Gold" alt="Gold" class="w-full"/>
+
+
+    <Alchemy
+        v-if="showAlchemy"
+        ref="alchemy"
+        @close="toggleAlchemy"
+        @pointerdown="$emit('bringToFront', $refs.alchemy.$el)"
+        @click.stop v-draggable.desktop
+    />
     </div> 
 
 </template>
@@ -51,17 +51,16 @@
 
     import './gold.scss';
 
-    import Alchemy from './Alchemy.vue'
-
     import Gold from './gold.png';
-    import Fire from '../../assets/fire.gif';
+
+    import Alchemy from './Alchemy.vue'
 
     export default {
         name: 'Remote',
         components: { Alchemy},
         data() {
             return {
-                Gold, Fire,
+                Gold,
                 showAlchemy: false,
             }
         },
