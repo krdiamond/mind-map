@@ -41,7 +41,7 @@ import WateringCan from './components/WateringCan/watering-can.vue'
 //ICONS
 import Cabinet from './assets/curiocabinet.png'
 import Candle from './components/Candle/candle.vue'
-import Remote from './components/Remote/remote.vue'
+import Remote from './components/Remote/Remote.vue'
 import Buddha from './components/Buddha/buddha.vue'
 import Gold from './components/Gold/gold.vue'
 import AirpodPro from './components/AirpodPro/airpod-pro.vue'
